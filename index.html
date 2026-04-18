@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>win49</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Mali:wght@400;700&display=swap');
+
+        body {
+            background-color: #005072;
+            font-family: 'Mali', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            max-width: 400px; /* กำหนดขนาดความกว้างสูงสุด */
+            width: 90%;       /* ให้ขยายเต็มหน้าจอในมือถือ */
+        }
+
+        .photo-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px; /* วางไว้ตรงกลางและมีระยะห่างด้านล่าง */
+            border: 5px solid #ffffff; /* เพิ่มขอบสีชมพู */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* ให้รูปแสดงเต็มพื้นที่วงกลม */
+        }
+
+        h1 {
+            color: #5a2020;
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Mali', cursive;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        #yes-btn {
+            background-color: #5e1116;
+            color: rgb(245, 234, 234);
+        }
+
+        #no-btn {
+            background-color: #feffff;
+            color: rgb(92, 43, 43);
+            position: relative;
+        }
+
+        /* สำหรับหน้าขอบคุณ */
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-card">
+        <div class="photo-container">
+            <img src="vin.jpg" alt="your photo">
+        </div>
+
+        <h1 id="question">วิน49จริงมั้ย</h1>
+        
+        <div class="btn-group">
+            <button id="yes-btn" onclick="sayYes()">จริงแท้แน่นอน</button>
+            <button id="no-btn" onmouseover="moveButton()" onclick="moveButton()">ไม่จริงโว้ย</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="success-card">
+        <img src="" sizes="100px">
+        <h1>นั้นไง49จริง</h1>
+        <p>ไอ้กาก</p>
+        <p>67</p>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('no-btn');
+            const card = document.getElementById('main-card');
+            
+            // สุ่มตำแหน่งใหม่ภายในหน้าจอ
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            
+            // เปลี่ยนข้อความใน h1 ไปเรื่อยๆ
+            const messages = ["ยอมรับเถอะ", "มันคือความจริงน้อง", "อย่าเล่นลิ้น", "ยอมรับไปเถอะน้องชาย"];
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            document.getElementById('question').innerText = randomMsg;
+        }
+
+        function sayYes() {
+            document.getElementById('main-card').classList.add('hidden');
+            document.getElementById('success-card').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
